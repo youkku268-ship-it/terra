@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Терра — Кофейня-кондитерская в Омске</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --bg-light: #FAF9F6; /* Очень светлый, теплый фон */
+            --bg-card: #FFFFFF;
+            --text-main: #2C3E2D; /* Тёмно-зелёный, цвет листвы */
+            --text-muted: #7A8B7B;
+            --accent: #8B9D77; /* Оливковый/шалфейный */
+            --accent-hover: #718260;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.6; font-family: 'Montserrat', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 600; }
+        
+        /* Хедер */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; background: rgba(250, 249, 246, 0.95); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #E5E0D8; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; letter-spacing: 2px; color: var(--text-main); text-transform: uppercase; }
+        .logo span { color: var(--accent); }
+        .header-contacts { display: flex; align-items: center; gap: 20px; }
+        .phone { font-size: 18px; color: var(--text-main); text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .phone:hover { color: var(--accent); }
+        .btn { background: var(--accent); color: #fff; padding: 12px 24px; border-radius: 30px; font-weight: 600; text-decoration: none; transition: 0.3s; border: none; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 15px; }
+        .btn:hover { background: var(--accent-hover); box-shadow: 0 4px 15px rgba(139, 157, 119, 0.3); }
+
+        /* Главный экран */
+        .hero { position: relative; padding: 140px 5% 100px; text-align: center; background: linear-gradient(rgba(250, 249, 246, 0.8), rgba(250, 249, 246, 0.95)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=2000&auto=format&fit=crop') center/cover; }
+        .hero h1 { font-size: 54px; margin-bottom: 20px; line-height: 1.2; color: var(--text-main); }
+        .hero p { font-size: 20px; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .hero-badges { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+        .badge { background: #fff; color: var(--text-main); padding: 8px 16px; border-radius: 20px; border: 1px solid #E5E0D8; font-size: 14px; font-weight: 500; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+
+        /* Меню */
+        .section-title { text-align: center; font-size: 40px; margin: 80px 0 40px; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 2px; background: var(--accent); margin: 20px auto 0; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 5%; max-width: 1100px; margin: 0 auto; }
+        .menu-card { background: var(--bg-card); padding: 25px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); border: 1px solid #F0EEE9; display: flex; justify-content: space-between; align-items: center; transition: transform 0.3s; }
+        .menu-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .menu-info h4 { font-size: 20px; margin-bottom: 5px; font-family: 'Montserrat', sans-serif; font-weight: 600; }
+        .menu-info p { font-size: 14px; color: var(--text-muted); }
+        .menu-price { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--accent); font-weight: 600; white-space: nowrap; padding-left: 20px; }
+
+        /* Особенности */
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding: 0 5%; margin-top: 60px; max-width: 1200px; margin-left: auto; margin-right: auto; }
+        .feature-item { text-align: center; padding: 20px; }
+        .feature-icon { font-size: 40px; margin-bottom: 15px; display: block; }
+        .feature-item h4 { color: var(--text-main); margin-bottom: 10px; font-size: 20px; }
+        .feature-item p { font-size: 15px; color: var(--text-muted); }
+
+        /* Форма бронирования */
+        .booking { background: var(--bg-card); padding: 60px 40px; border-radius: 20px; margin: 80px 5%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.05); max-width: 800px; margin-left: auto; margin-right: auto; border: 1px solid #F0EEE9; }
+        .booking h2 { font-size: 36px; margin-bottom: 15px; }
+        .booking p { color: var(--text-muted); margin-bottom: 40px; font-size: 16px; }
+        .form-group { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; }
+        .form-group input, .form-group select { padding: 16px; border-radius: 10px; border: 1px solid #E5E0D8; background: #FAF9F6; color: var(--text-main); font-size: 16px; font-family: 'Montserrat', sans-serif; width: 100%; transition: 0.3s; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); background: #fff; }
+        .full-width { grid-column: 1 / -1; }
+
+        /* Футер */
+        footer { text-align: center; padding: 60px 5%; border-top: 1px solid #E5E0D8; color: var(--text-muted); font-size: 15px; margin-top: 80px; background: #F4F2EE; }
+        footer p { margin-bottom: 10px; }
+        .footer-time { color: var(--accent); font-weight: bold; margin-top: 15px; display: block;}
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .form-group { grid-template-columns: 1fr; }
+            header { flex-direction: column; gap: 15px; }
+            .header-contacts { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Терра<span>.</span></div>
+        <div class="header-contacts">
+            <a href="tel:+79503350361" class="phone">+7 (950) 335-03-61</a>
+            <a href="#booking" class="btn">Забронировать</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badges">
+            <span class="badge">⭐ 4.9 на Яндекс.Картах</span>
+            <span class="badge">🌿 Уютная атмосфера</span>
+            <span class="badge">🍰 Своя кондитерская</span>
+        </div>
+        <h1>Место, где хочется остаться</h1>
+        <p>Кофейня-кондитерская с живыми цветами, свежей выпечкой и идеальным кофе. У нас можно поработать, встретиться с друзьями или просто насладиться моментом.</p>
+        <a href="#booking" class="btn" style="font-size: 18px; padding: 16px 40px;">Забронировать столик</a>
+    </section>
+
+    <h2 class="section-title">Наши десерты</h2>
+    <div class="menu-grid">
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Брауни</h4>
+                <p>Плотный шоколадный десерт</p>
+            </div>
+            <div class="menu-price">160 ₽</div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Карпаты</h4>
+                <p>Тонкие бисквитные коржи с кремом</p>
+            </div>
+            <div class="menu-price">360 ₽</div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Чизкейк клубничный</h4>
+                <p>Популярный десерт во многих кухнях</p>
+            </div>
+            <div class="menu-price">280 ₽</div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Медовик</h4>
+                <p>Торт из тонких слоев нежного теста</p>
+            </div>
+            <div class="menu-price">320 ₽</div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Сэндвич с курицей</h4>
+                <p>Мягкое тестовое пшеничное хлебное изделие</p>
+            </div>
+            <div class="menu-price">300 ₽</div>
+        </div>
+        <div class="menu-card">
+            <div class="menu-info">
+                <h4>Белый шоколад</h4>
+                <p>Слоёные коржи, пропитанные нежным кремом</p>
+            </div>
+            <div class="menu-price">320 ₽</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">Почему мы</h2>
+    <div class="features">
+        <div class="feature-item">
+            <span class="feature-icon">🌿</span>
+            <h4>Уютный интерьер</h4>
+            <p>Много живых растений, дерева и мягкий свет. Идеально для работы и отдыха.</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🐶</span>
+            <h4>Можно с собаками</h4>
+            <p>Мы всегда рады вашим питомцам. Приходите вместе!</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">💻</span>
+            <h4>Wi-Fi и розетки</h4>
+            <p>У нас удобно работать за ноутбуком. Есть быстрый интернет.</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🥐</span>
+            <h4>Своя пекарня</h4>
+            <p>Свежая выпечка и десерты готовятся каждое утро прямо у нас.</p>
+        </div>
+    </div>
+
+    <section class="booking" id="booking">
+        <h2>Забронировать столик</h2>
+        <p>Оставьте заявку, и мы свяжемся с вами для подтверждения.</p>
+        
+        <!-- ЗАМЕНИ ПОЧТУ НИЖЕ НА СВОЮ -->
+        <form action="https://formsubmit.co/youkku268@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Новая бронь в Терра (Омск)!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://yandex.ru/maps/-/CXsQZVnm"> 
+            
+            <div class="form-group">
+                <input type="text" name="Имя" placeholder="Ваше имя" required>
+                <input type="tel" name="Телефон" placeholder="Ваш телефон" required>
+                
+                <input type="date" name="Дата" required>
+                <input type="time" name="Время" required>
+                
+                <select name="Гостей" required>
+                    <option value="" disabled selected>Количество гостей</option>
+                    <option value="1">1 гость</option>
+                    <option value="2">2 гостя</option>
+                    <option value="3">3 гостя</option>
+                    <option value="4">4 гостя</option>
+                    <option value="5+">Больше 4</option>
+                </select>
+                
+                <input type="text" name="Комментарий" placeholder="Комментарий (по желанию)">
+                
+                <button type="submit" class="btn full-width" style="padding: 18px; font-size: 18px;">Забронировать столик</button>
+            </div>
+        </form>
+    </section>
+
+    <footer>
+        <p><strong>Терра</strong> — Кофейня-кондитерская</p>
+        <p>г. Омск, ул. Герцена, 12 (1 этаж)</p>
+        <p class="footer-time">Пн-Пт: 08:00 - 21:30 | Сб-Вс: 09:00 - 21:30</p>
+        <p>+7 (950) 335-03-61</p>
+        <p style="margin-top: 20px; font-size: 12px; color: #999;">Демо-лендинг для ознакомления.</p>
+    </footer>
+
+</body>
+</html>
